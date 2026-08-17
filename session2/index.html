@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق السكشن الثاني - Microsoft Word</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2b579a; /* لون أزرق مميز لـ Word */
+            --secondary-color: #1a365d;
+            --accent-color: #f39c12;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section (التلميح المطلوب) */
+        .hero-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-section p.subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 2rem auto;
+            text-align: right;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-card h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hero-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hero-features li i {
+            color: #2ecc71;
+        }
+
+        .cta-buttons {
+            margin-top: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* تنسيقات الهيدر والغلاف الخاص بالسكشن */
+        header {
+            background: var(--card-bg);
+            color: var(--text-color);
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+        }
+
+        .cover-container {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        /* الصورة المربعة بحواف ناعمة والمقاس المطلوب */
+        .top-image {
+            width: 250px;
+            height: 333px; 
+            border-radius: 20px; 
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 20px auto;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .top-image:hover {
+            transform: scale(1.03);
+        }
+
+        .cover-container h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .cover-container p.phone {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            direction: ltr;
+            margin-top: 5px;
+        }
+
+        /* الحاوية الرئيسية والبطاقات */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--primary-color);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            border-bottom: 1px solid #ecf0f1;
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* الصور التوضيحية داخل المحتوى */
+        .img-container {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            background: #f1f2f6;
+        }
+
+        .img-container img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            display: inline-block;
+        }
+
+        ul, ol {
+            padding-right: 25px;
+            font-size: 1.1rem;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            direction: ltr;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .alert-box {
+            background-color: #eaf2f8;
+            border-right: 5px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--secondary-color);
+            color: white;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 2.2rem; }
+            .btn { display: block; margin: 10px auto; max-width: 250px; }
+            table { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section (التلميح) -->
+    <div class="hero-section">
+        <h1>اتعلم صح.. وابني مستقبلك في مجال التكنولوجيا 🚀</h1>
+        <p class="subtitle">كورسات متخصصة لطلاب كلية حاسبات ومعلومات وطلاب البكالوريا. من أول أساسيات البرمجة والكمبيوتر، لحد التخصصات المتقدمة في Programming, Cybersecurity, Web Development, Databases وغيرها.</p>
+        
+        <div class="hero-grid">
+            <div class="hero-card">
+                <h3><i class="fas fa-bullseye"></i> هدفنا</h3>
+                <p>نساعدك تفهم المجال من الأساس، وتبني مهاراتك خطوة بخطوة، وتكون جاهز للدراسة الجامعية وسوق العمل. من أول خطوة في البرمجة... لحد أول مشروع حقيقي ليك.</p>
+            </div>
+            
+            <div class="hero-card">
+                <h3><i class="fas fa-graduation-cap"></i> كورسات لكل مرحلة</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li><strong>طلاب كلية حاسبات:</strong> محتوى يساعدك في فهم مواد الكلية وتطبيقها عمليًا.</li>
+                    <li><strong>طلاب البكالوريا:</strong> تأسيس قوي في الكمبيوتر والبرمجة من بدري.</li>
+                    <li><strong>التطبيق العملي:</strong> مشاريع وتمارين تثبت المعلومة.</li>
+                </ul>
+            </div>
+
+            <div class="hero-card">
+                <h3><i class="fas fa-star"></i> ليه تتعلم معانا؟</h3>
+                <ul class="hero-features">
+                    <li><i class="fas fa-check-circle"></i> شرح بسيط ومنظم ومناسب للمبتدئين</li>
+                    <li><i class="fas fa-check-circle"></i> تطبيق عملي على كل موضوع</li>
+                    <li><i class="fas fa-check-circle"></i> تدريج من الأساسيات للمتقدم</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة وتوجيه ومحتوى محدث</li>
+                </ul>
+            </div>
+        </div>
+
+        <p style="font-size: 1.2rem; font-weight: bold; margin-top: 2rem;">مستقبلك في التكنولوجيا بيبدأ بخطوة... خد الخطوة الأولى معانا.</p>
+        <div class="cta-buttons">
+            <a href="#content" class="btn btn-primary">ابدأ التعلم الآن</a>
+            <a href="#" class="btn btn-outline">استكشف الكورسات</a>
+        </div>
+    </div>
+
+    <!-- Header الخاص بالسكشن -->
+    <header id="content">
+        <div class="cover-container">
+            <img src="WhatsApp Image 2026-08-16 at 1.56.35 PM copy.jpeg" alt="باشمهندس عبدالله" class="top-image">
+            <h2>باشمهندس عبدالله</h2>
+            <p class="phone">01016673460</p>
+        </div>
+        <h3 style="color: var(--secondary-color); margin-top: 20px;">مقدمة في علوم الحاسب - السكشن الثاني</h3>
+        <p>جامعة المنصورة - كلية الحاسبات والمعلومات (2021-2022)</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. MS Office & Word Intro -->
+        <div class="card">
+            <h2><i class="fas fa-cubes"></i> أولاً: ما هو Microsoft Office؟</h2>
+            <p><strong>Microsoft Office:</strong> هو مجموعة من البرامج الحاسوبية المصممة من قبل شركة مايكروسوفت. تضم هذه الحزمة برامج مثل:</p>
+            <ul>
+                <li><strong>Word:</strong> محرر نصوص (Text Editor).</li>
+                <li><strong>Excel:</strong> جداول بيانات (Spreadsheet).</li>
+                <li><strong>PowerPoint:</strong> عروض تقديمية (Presentations).</li>
+                <li><strong>Access:</strong> قواعد بيانات (Database).</li>
+            </ul>
+
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1633419461186-7d40a38105ec?auto=format&fit=crop&w=800&q=80" alt="Microsoft Office Apps">
+            </div>
+
+            <h3 style="margin-top: 2rem;"><i class="fas fa-file-word"></i> مقدمة عن Microsoft Word</h3>
+            <p>هو برنامج تطبيقي يسمح لك بإنشاء الرسائل، التقارير، النشرات الإخبارية، الجداول، وصفحات الويب. كما يمكنك إضافة الصور، الجداول، والمخططات لمستنداتك، بالإضافة إلى تدقيق الإملاء والقواعد.</p>
+        </div>
+
+        <!-- 2. Starting MS Word -->
+        <div class="card">
+            <h2><i class="fas fa-play-circle"></i> ثانياً: كيفية تشغيل MS Word</h2>
+            <p>يمكنك فتح البرنامج بطرق مختلفة:</p>
+            
+            <div class="alert-box">
+                <strong>الطريقة الأولى (من قائمة Start):</strong>
+                <ol>
+                    <li>انقر على زر Start.</li>
+                    <li>اكتب اسم البرنامج (Word) في شريط البحث.</li>
+                </ol>
+            </div>
+            
+            <div class="alert-box" style="background-color: #fdf2e9; border-color: #e67e22;">
+                <strong>الطريقة الثانية (من سطح المكتب):</strong>
+                <ol>
+                    <li>انقر بزر الماوس الأيمن على سطح المكتب (Right click).</li>
+                    <li>من القائمة اختر جديد (New).</li>
+                    <li>ثم اختر Microsoft Word Document.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 3. Screen Layout -->
+        <div class="card">
+            <h2><i class="fas fa-desktop"></i> ثالثاً: تخطيط شاشة MS Word</h2>
+            <p>تتكون واجهة البرنامج من عدة عناصر رئيسية:</p>
+            
+            <ul>
+                <li><strong>شريط الوصول السريع (Quick Access Toolbar):</strong> يقع في أعلى اليسار، يوفر وصولاً بنقرة واحدة للأوامر المتكررة مثل Save و Undo و Redo.</li>
+                <li><strong>شريط العنوان (Title Bar):</strong> في المنتصف العلوي، يعرض اسم المستند المفتوح.</li>
+                <li><strong>أخبرني (Tell Me):</strong> ميزة بحث تساعدك في العثور على الأوامر بسرعة.</li>
+                <li><strong>قائمة ملف (File Menu):</strong> تفتح واجهة "Backstage view" لإدارة الملفات (Open, Save, Print).</li>
+                <li><strong>الشريط الرئيسي (Ribbon):</strong> المساحة الكبيرة في الأعلى التي تحتوي على الأدوات المنظمة في علامات تبويب (Tabs) ومجموعات (Groups).</li>
+                <li><strong>علامات التبويب (Tabs):</strong> فئات رئيسية مثل Home و Insert.</li>
+                <li><strong>المجموعات (Groups):</strong> داخل كل Tab، تنظم الأوامر ذات الصلة معاً (مثل مجموعة Paragraph).</li>
+                <li><strong>مطلق مربع الحوار (Dialog Box Launcher):</strong> أيقونة صغيرة أسفل يمين بعض المجموعات لفتح خيارات متقدمة.</li>
+                <li><strong>شريط الحالة (Status Bar):</strong> بالأسفل، يعرض معلومات مثل رقم الصفحة وعدد الكلمات.</li>
+                <li><strong>التكبير والتصغير (Zoom):</strong> في شريط الحالة للتحكم في حجم عرض المستند.</li>
+            </ul>
+        </div>
+
+        <!-- 4. Rulers & Sample Data -->
+        <div class="card">
+            <h2><i class="fas fa-ruler-combined"></i> رابعاً: المساطر والبيانات العشوائية</h2>
+            
+            <h3>المساطر (Rulers)</h3>
+            <p>تعرض المساطر مقاييس أفقية وعمودية تعكس عرض وطول منطقة الكتابة. لإظهار المسطرة، اذهب إلى علامة التبويب <strong>View</strong> واختر <strong>Ruler</strong>.</p>
+            
+            <h3>إنشاء نص عشوائي (Sample Data)</h3>
+            <p>لتوليد نص سريع للتجربة:</p>
+            <ol>
+                <li>اكتب الأمر <code>=rand()</code> في المستند.</li>
+                <li>اضغط Enter. ستظهر ثلاثة فقرات نصية تلقائياً.</li>
+            </ol>
+        </div>
+
+        <!-- 5. Document Views -->
+        <div class="card">
+            <h2><i class="fas fa-eye"></i> خامساً: طرق عرض المستند (Document Views)</h2>
+            <ul>
+                <li><strong>Draft View (عرض المسودة):</strong> الأكثر استخداماً للتحرير السريع.</li>
+                <li><strong>Web Layout (تخطيط الويب):</strong> يظهر المستند كما سيبدو في متصفح الإنترنت.</li>
+                <li><strong>Print Layout (تخطيط الطباعة):</strong> يعرض المستند كما سيبدو عند طباعته على الورق.</li>
+                <li><strong>Reading Layout (وضع القراءة):</strong> ينسق الشاشة لجعل قراءة المستند أكثر راحة.</li>
+                <li><strong>Outline View (عرض المخطط التفصيلي):</strong> يعرض المستند بشكل هيكلي، مفيد لترتيب العناوين.</li>
+            </ul>
+        </div>
+
+        <!-- 6. AutoText -->
+        <div class="card">
+            <h2><i class="fas fa-bolt"></i> سادساً: النصوص التلقائية (AutoText)</h2>
+            <p>ميزة تسمح بحفظ قطع من النصوص (مثل قالب نصي) بشكل دائم لإدراجها بسرعة لاحقاً، مما يوفر الوقت.</p>
+            
+            <h3>كيفية إنشائها واستخدامها:</h3>
+            <ol>
+                <li>حدد النص المطلوب.</li>
+                <li>اذهب إلى علامة التبويب <strong>Insert</strong>.</li>
+                <li>في مجموعة Text، انقر على <strong>Quick Parts</strong>.</li>
+                <li>اختر <strong>Save Selection to Quick Part Gallery</strong>.</li>
+                <li>قم بتسمية النص (مثلاً "AT") واضغط OK.</li>
+                <li><strong>للاستخدام:</strong> اكتب الاسم "AT" ثم اضغط على زر <code>F3</code> (أو <code>fn + F3</code>).</li>
+            </ol>
+        </div>
+        
+        <!-- 7. Basic Operations & Cover Page -->
+        <div class="card">
+            <h2><i class="fas fa-tools"></i> سابعاً: العمليات الأساسية وإدراج غلاف</h2>
+            
+            <ul>
+                <li><strong>إنشاء مستند جديد:</strong> File -> New -> Blank Document.</li>
+                <li><strong>حفظ المستند:</strong> File -> Save أو Save As.</li>
+                <li><strong>الفتح والإغلاق:</strong> File -> Open / File -> Close.</li>
+                <li><strong>الطباعة:</strong> File -> Print.</li>
+            </ul>
+
+            <h3>إدراج صفحة غلاف (Cover Page):</h3>
+            <ol>
+                <li>انقر على علامة التبويب <strong>Insert</strong>.</li>
+                <li>في قسم Pages، اختر <strong>Cover Page</strong>.</li>
+                <li>اختر التصميم المناسب من المعرض.</li>
+                <li><em>ملاحظة: يمكنك حفظ غلافك المخصص إلى المعرض أو إزالة الغلاف الحالي من نفس القائمة.</em></li>
+            </ol>
+        </div>
+
+        <!-- 8. Keyboard Shortcuts -->
+        <div class="card">
+            <h2><i class="fas fa-keyboard"></i> ثامناً: اختصارات لوحة المفاتيح (Shortcuts)</h2>
+            <p>توفر الاختصارات الوقت والجهد بدلاً من استخدام الماوس للأوامر البسيطة.</p>
+            
+            <table>
+                <tr>
+                    <th>Action (الإجراء)</th>
+                    <th>Shortcut (الاختصار)</th>
+                </tr>
+                <tr><td>Open a file</td><td>CTRL + O</td></tr>
+                <tr><td>New file</td><td>CTRL + N</td></tr>
+                <tr><td>Close a file</td><td>CTRL + W</td></tr>
+                <tr><td>Save</td><td>CTRL + S</td></tr>
+                <tr><td>Print</td><td>CTRL + P</td></tr>
+                <tr><td>Spelling and grammar</td><td>F7</td></tr>
+                <tr><td>Select all</td><td>CTRL + A</td></tr>
+                <tr><td>Cut</td><td>CTRL + X</td></tr>
+                <tr><td>Copy</td><td>CTRL + C</td></tr>
+                <tr><td>Paste</td><td>CTRL + V</td></tr>
+                <tr><td>Undo</td><td>CTRL + Z</td></tr>
+                <tr><td>Redo</td><td>CTRL + Y</td></tr>
+                <tr><td>Center alignment</td><td>CTRL + E</td></tr>
+                <tr><td>Right alignment</td><td>CTRL + R</td></tr>
+                <tr><td>Left alignment</td><td>CTRL + L</td></tr>
+            </table>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>تم إعداد هذا التوثيق بواسطة الباشمهندس عبدالله 💻</p>
+        <p>المرجع الشامل لتبسيط مهارات الحاسوب والبرمجة</p>
+    </footer>
+
+</body>
+</html>

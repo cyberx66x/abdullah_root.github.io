@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق السكشن الأول - مقدمة في علوم الحاسب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a252f;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* تنسيقات الهيدر والغلاف */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .cover-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* تنسيق الصورة: مربع ذو حواف ناعمة مع الحفاظ على نسبة الأبعاد 1086x1446 */
+        .top-image {
+            width: 250px;
+            height: 333px; 
+            border-radius: 20px; /* حواف ناعمة وليست بيضاوية */
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 20px auto;
+            border: 5px solid #d4af37;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .top-image:hover {
+            transform: scale(1.03);
+        }
+
+        .cover-container h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 900;
+        }
+
+        .cover-container p.phone {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: bold;
+            direction: ltr;
+            margin-top: 5px;
+        }
+
+        /* الحاوية الرئيسية والبطاقات */
+        .container {
+            max-width: 1000px;
+            margin: -40px auto 30px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2::before {
+            content: '📌';
+            font-size: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+        }
+
+        /* الصور التوضيحية داخل المحتوى */
+        .img-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        ul {
+            padding-right: 20px;
+            font-size: 1.1rem;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .alert-box {
+            background-color: #e8f4f8;
+            border-right: 5px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary-color);
+            color: white;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .cover-container h1 { font-size: 2rem; }
+            .top-image { width: 200px; height: 266px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="cover-container">
+            <!-- صورتك بالمقاسات والاسم المطلوب بحواف مربعة ناعمة -->
+            <img src="WhatsApp Image 2026-08-16 at 1.56.35 PM copy.jpeg" alt="باشمهندس عبدالله" class="top-image">
+            <h1>باشمهندس عبدالله</h1>
+            <p class="phone">01016673460</p>
+        </div>
+        <h2 style="color: white; margin-top: 30px;">مقدمة في علوم الحاسب (Section 1)</h2>
+        <p>من تصميم يشمنهدس عبدلله<p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. What is a computer -->
+        <div class="card">
+            <h2>أولاً: ما هو الحاسوب؟ (What is A Computer?)</h2>
+            <p>الحاسوب هو آلة يمكن برمجتها لاستقبال البيانات كمدخلات، ومعالجتها وتحويلها إلى معلومات مفيدة، ثم تخزينها للحفاظ عليها أو لإعادة استخدامها لاحقاً.</p>
+            
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1000&q=80" alt="أجهزة حاسوب مختلفة">
+            </div>
+
+            <h3>أمثلة على الحواسيب:</h3>
+            <ul>
+                <li>الحاسوب الشخصي / المكتبي (Desktop).</li>
+                <li>الحاسوب المحمول (Laptop).</li>
+                <li>الحاسوب اللوحي (Tablet).</li>
+                <li>الهواتف الذكية (Smart Phones).</li>
+            </ul>
+        </div>
+
+        <!-- 2. Hardware -->
+        <div class="card">
+            <h2>ثانياً: المكونات المادية (Hardware)</h2>
+            <p>يشير مصطلح الهاردوير إلى الأجزاء المادية الملموسة للحاسوب مثل وحدة النظام، الفأرة، الشاشة، ولوحة المفاتيح. وتنقسم إلى:</p>
+            
+            <div class="img-container" style="height: 300px;">
+                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80" alt="مكونات الحاسب الآلي المادية">
+            </div>
+
+            <ul>
+                <li><strong>وحدات الإدخال (Input Devices):</strong> لإدخال البيانات مثل: لوحة المفاتيح، الفأرة، الميكروفون، والماسحات الضوئية.</li>
+                <li><strong>وحدة المعالجة المركزية (CPU):</strong> تُعتبر عقل الحاسوب، تقوم بتنفيذ المعالجة وتتحكم في جميع الأجزاء.</li>
+                <li><strong>وحدات التخزين (Storage Units):</strong> لتخزين البيانات، منها الدائم (مثل القرص الصلب والفلاش ميموري) ومنها المؤقت (مثل RAM).</li>
+                <li><strong>وحدات الإخراج (Output Devices):</strong> لعرض النتائج مثل: الشاشة، الطابعة، ومكبرات الصوت.</li>
+            </ul>
+        </div>
+
+        <!-- 3. Software -->
+        <div class="card">
+            <h2>ثالثاً: البرمجيات (Software)</h2>
+            <p>هي مجموعات من التعليمات التي تجعل المكونات المادية تعمل وتُنجز مهام محددة. وتنقسم إلى:</p>
+
+            <div class="img-container" style="height: 300px;">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="برمجيات وكتابة أكواد">
+            </div>
+
+            <h3>1. برمجيات النظام (System Software):</h3>
+            <ul>
+                <li><strong>نظام التشغيل (OS):</strong> يعمل كواجهة بين المستخدم والجهاز (مثل Windows, Mac OS, Linux). ضروري لتشغيل التطبيقات الأخرى.</li>
+                <li><strong>التعريفات (Drivers):</strong> مكون برمجي يسمح لنظام التشغيل والجهاز بالتواصل معاً.</li>
+            </ul>
+
+            <h3>2. البرامج التطبيقية (Application Software):</h3>
+            <p>برامج مُصممة للمستخدمين لأداء مهام محددة (مثل متصفح جوجل كروم، برامج الأوفيس، الألعاب).</p>
+        </div>
+
+        <!-- 4. Files and Folders -->
+        <div class="card">
+            <h2>رابعاً: الملفات والمجلدات (Files & Folders)</h2>
+            
+            <div class="alert-box">
+                <strong>الملف (File):</strong> مجموعة من البيانات المخزنة في وحدة واحدة (مستند، صورة، فيديو).<br>
+                <strong>المجلد (Folder):</strong> لتخزين المستندات وتنظيم الملفات.
+            </div>
+
+            <h3>أشهر أنواع الملفات وامتداداتها:</h3>
+            <table>
+                <tr>
+                    <th>نوع الملف</th>
+                    <th>الامتداد (Extension)</th>
+                </tr>
+                <tr>
+                    <td>ملفات نصية (Text Files)</td>
+                    <td><code>.txt</code> / <code>.rtf</code></td>
+                </tr>
+                <tr>
+                    <td>صور (Images)</td>
+                    <td><code>.jpg</code> / <code>.png</code></td>
+                </tr>
+                <tr>
+                    <td>صوت (Audio)</td>
+                    <td><code>.mp3</code> / <code>.wav</code></td>
+                </tr>
+                <tr>
+                    <td>فيديو (Video)</td>
+                    <td><code>.mp4</code> / <code>.wmv</code></td>
+                </tr>
+                <tr>
+                    <td>مستندات (PDF)</td>
+                    <td><code>.pdf</code></td>
+                </tr>
+                <tr>
+                    <td>ملفات مضغوطة (Compressed)</td>
+                    <td><code>.rar</code> / <code>.zip</code></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>تم إعداد هذا التوثيق بواسطة الباشمهندس عبدالله 🚀</p>
+        <p>المرجع الشامل لتبسيط المفاهيم البرمجية والأكاديمية</p>
+    </footer>
+
+</body>
+</html>

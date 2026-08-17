@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أساسيات الحوسبة - أنظمة الأعداد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50; /* لون داكن احترافي */
+            --secondary-color: #16a085; /* أخضر تقني */
+            --accent-color: #f39c12; /* برتقالي للتنبيهات */
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section (قسم التلميح) */
+        .hero-section {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            color: #f1c40f;
+        }
+
+        .hero-section p.subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+            line-height: 1.9;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 2rem auto;
+            text-align: right;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: transform 0.3s;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-card h3 {
+            color: #1abc9c;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+        }
+
+        .hero-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hero-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hero-features li i {
+            color: #f1c40f;
+        }
+
+        .cta-buttons {
+            margin-top: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            margin: 0 10px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(22, 160, 133, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-primary:hover {
+            background: #1abc9c;
+        }
+
+        /* Header الخاص بالسكشن */
+        header {
+            background: var(--card-bg);
+            text-align: center;
+            padding: 4rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .cover-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* تنسيق الصورة: مربع تماماً (250x250) بحواف ناعمة */
+        .top-image {
+            width: 250px;
+            height: 250px; 
+            border-radius: 20px; /* حواف ناعمة وليست دائرية */
+            object-fit: cover; /* يضمن عدم مط أو تشويه الصورة الأصلية 1086x1446 */
+            display: block;
+            margin: 0 auto 20px auto;
+            border: 5px solid var(--secondary-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .top-image:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .cover-container h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: 900;
+        }
+
+        .cover-container p.phone {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            direction: ltr;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* الحاوية الرئيسية والبطاقات */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-right: 6px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-size: 1.9rem;
+            border-bottom: 2px dashed #ecf0f1;
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card h2 i {
+            color: var(--secondary-color);
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        /* الصور التوضيحية داخل المحتوى */
+        .img-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        ul, ol {
+            padding-right: 25px;
+            font-size: 1.1rem;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* أمثلة الأكواد أو الأرقام */
+        .math-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .math-box sup {
+            color: #f39c12;
+        }
+
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            direction: ltr;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .alert-box {
+            background-color: #e8f8f5;
+            border-right: 5px solid var(--secondary-color);
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--primary-color);
+            color: white;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 2.2rem; }
+            .btn { display: block; margin: 10px auto; max-width: 250px; }
+            .top-image { width: 200px; height: 200px; }
+            .math-box { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section (قسم التلميح) -->
+    <div class="hero-section">
+        <h1>اتعلم صح.. وابني مستقبلك في مجال التكنولوجيا 🚀</h1>
+        <p class="subtitle">كورسات متخصصة لطلاب كلية حاسبات ومعلومات وطلاب البكالوريا. من أول أساسيات البرمجة والكمبيوتر، لحد التخصصات المتقدمة في Programming, Cybersecurity, Web Development, Databases وغيرها.</p>
+        
+        <div class="hero-grid">
+            <div class="hero-card">
+                <h3><i class="fas fa-bullseye"></i> هدفنا</h3>
+                <p>نساعدك تفهم المجال من الأساس، وتبني مهاراتك خطوة بخطوة، وتكون جاهز للدراسة الجامعية وسوق العمل. من أول خطوة في البرمجة... لحد أول مشروع حقيقي ليك.</p>
+            </div>
+            
+            <div class="hero-card">
+                <h3><i class="fas fa-graduation-cap"></i> كورسات لكل مرحلة</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li><strong>طلاب كلية حاسبات:</strong> محتوى يساعدك في فهم مواد الكلية وتطبيقها عمليًا، من السنة الأولى وحتى التخصص.</li>
+                    <li><strong>طلاب البكالوريا:</strong> تأسيس قوي في الكمبيوتر والبرمجة يساعدك تبدأ طريقك في المجال من بدري.</li>
+                    <li><strong>التطبيق العملي:</strong> مش مجرد شرح نظري؛ هتتعلم وتطبق وتشتغل على مشاريع وتمارين تساعدك تثبت المعلومة.</li>
+                </ul>
+            </div>
+
+            <div class="hero-card">
+                <h3><i class="fas fa-star"></i> ليه تتعلم معانا؟</h3>
+                <ul class="hero-features">
+                    <li><i class="fas fa-check-circle"></i> شرح بسيط ومنظم</li>
+                    <li><i class="fas fa-check-circle"></i> مناسب للمبتدئين</li>
+                    <li><i class="fas fa-check-circle"></i> تطبيق عملي على كل موضوع</li>
+                    <li><i class="fas fa-check-circle"></i> تدريج من الأساسيات إلى المستوى المتقدم</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة وتوجيه أثناء التعلم</li>
+                    <li><i class="fas fa-check-circle"></i> محتوى محدث باستمرار</li>
+                </ul>
+            </div>
+        </div>
+
+        <p style="font-size: 1.3rem; font-weight: bold; margin-top: 2rem;">مستقبلك في التكنولوجيا بيبدأ بخطوة... خد الخطوة الأولى معانا.</p>
+        <div class="cta-buttons">
+            <a href="#content" class="btn btn-primary">ابدأ التعلم الآن</a>
+            <a href="#content" class="btn btn-outline">استكشف الكورسات</a>
+        </div>
+    </div>
+
+    <!-- Header الخاص بالسكشن -->
+    <header id="content">
+        <div class="cover-container">
+            <!-- الصورة المربعة 250x250 بحواف ناعمة 20px كما طلبت -->
+            <img src="WhatsApp Image 2026-08-16 at 1.56.35 PM copy.jpeg" alt="باشمهندس عبدالله" class="top-image">
+            <h2>باشمهندس عبدالله</h2>
+            <p class="phone">01016673460</p>
+        </div>
+        <h3 style="color: var(--secondary-color); margin-top: 20px; font-size: 1.6rem;">أساسيات الحوسبة (Computing Basics) - أنظمة الأعداد</h3>
+        <p style="font-size: 1.1rem; color: #7f8c8d;">جامعة المنصورة - كلية الحاسبات والمعلومات - قسم تكنولوجيا المعلومات (2023-2024)</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. Introduction -->
+        <div class="card">
+            <h2><i class="fas fa-network-wired"></i> مقدمة عن أنظمة الأعداد (Number Systems)</h2>
+            <p><strong>نظام الأعداد:</strong> هو طريقة لتمثيل أو التعبير عن الأعداد بأشكال مختلفة. وهو تقنية تُستخدم في الحياة اليومية وفي المعمارية الهندسية لأنظمة الحاسوب.</p>
+            <ul>
+                <li>تسمح لنا الأنظمة بإجراء العمليات الحسابية مثل الجمع، الطرح، والقسمة.</li>
+                <li>إجمالي عدد الأرقام (الرموز) المستخدمة في نظام معين يُسمى <strong>الأساس (Base أو Radix)</strong>.</li>
+                <li>يُكتب الأساس كرقم سفلي (Subscript) بجوار الرقم لتوضيح نوعه، مثل: <code>1000110<sub>2</sub></code> (نظام ثنائي) أو <code>56<sub>10</sub></code> (نظام عشري).</li>
+            </ul>
+
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1000&q=80" alt="أرقام وأنظمة عد">
+            </div>
+        </div>
+
+        <!-- 2. Types of Systems -->
+        <div class="card">
+            <h2><i class="fas fa-list-ol"></i> أنواع أنظمة الأعداد (Number System Types)</h2>
+            <p>الأنواع الأكثر شيوعاً هي:</p>
+            
+            <h3>1. النظام العشري (Decimal - Base 10)</h3>
+            <p>هو النظام الذي نستخدمه في حياتنا اليومية. يمتلك الأساس 10 لأنه يستخدم 10 أرقام من (0 إلى 9). المواضع المتتالية إلى يسار العلامة العشرية تمثل الآحاد، العشرات، المئات، وهكذا.</p>
+
+            <h3>2. النظام الثنائي (Binary - Base 2)</h3>
+            <p>هو النظام الذي تقبله الآلة/الحاسوب. يتكون من رقمين فقط هما 0 و 1. أساس هذا النظام هو 2.</p>
+
+            <h3>3. النظام الثماني (Octal - Base 8)</h3>
+            <p>يستخدم الأرقام من 0 إلى 7 لتمثيل القيم. أساسه هو 8 ويُستخدم بكثرة في تطبيقات الحاسوب.</p>
+
+            <h3>4. النظام السداسي عشر (Hexadecimal - Base 16)</h3>
+            <p>يحتوي على 16 رمزاً (Alphanumeric). الأرقام الأولى من 0 إلى 9 تُمثل كما في النظام العشري، وبدءاً من 10 تُستخدم الحروف الإنجليزية: <strong>A=10, B=11, C=12, D=13, E=14, F=15</strong>. أساسه 16.</p>
+            
+            <div class="img-container" style="height: 250px;">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80" alt="شفرة ثنائية">
+            </div>
+        </div>
+
+        <!-- 3. Decimal to Others -->
+        <div class="card">
+            <h2><i class="fas fa-exchange-alt"></i> التحويل من النظام العشري إلى الأنظمة الأخرى</h2>
+            <p>لتحويل أي رقم عشري إلى (ثنائي، ثماني، أو سداسي عشر) نستخدم <strong>طريقة القسمة والباقي (Division-Remainder Method)</strong>:</p>
+            <ol>
+                <li>اقسم الرقم العشري على أساس النظام الجديد المطلوب التحويل إليه (مثلاً 2 أو 8 أو 16).</li>
+                <li>سجل <strong>الباقي (Remainder)</strong> كأول رقم من اليمين (الخانات الأقل أهمية).</li>
+                <li>خذ ناتج القسمة واقسمه مرة أخرى على الأساس.</li>
+                <li>استمر في تسجيل البواقي من اليمين لليسار حتى يصبح ناتج القسمة صفراً. (آخر باقي تحصل عليه يكون الرقم الموجود في أقصى اليسار).</li>
+            </ol>
+
+            <div class="alert-box">
+                <strong>💡 كيف تحسب الباقي؟</strong><br>
+                لإيجاد الباقي، اضرب الكسر العشري الناتج في الأساس. <br>
+                مثال في القسمة على 8: إذا كان الناتج <code>43.5</code>، فإن الباقي هو: <code>8 × 0.5 = 4</code>.
+            </div>
+
+            <h3>مثال: تحويل 348 العشري إلى ثنائي</h3>
+            <div class="math-box">
+                348 ÷ 2 = 174 (Remainder: 0)<br>
+                174 ÷ 2 = 87  (Remainder: 0)<br>
+                87 ÷ 2 = 43.5 (Remainder: 1)<br>
+                ...<br>
+                (348)<sub>10</sub> = (101011100)<sub>2</sub>
+            </div>
+        </div>
+
+        <!-- 4. Others to Decimal -->
+        <div class="card">
+            <h2><i class="fas fa-calculator"></i> التحويل من الأنظمة الأخرى إلى النظام العشري</h2>
+            <p>لتحويل رقم (ثنائي، ثماني، سداسي عشر) إلى النظام العشري:</p>
+            <ol>
+                <li>حدد القيمة الموضعية (Positional value) لكل رقم (الأساس مرفوعاً لأس الموضع بدءاً من الصفر من اليمين).</li>
+                <li>اضرب القيمة الموضعية في الرقم المقابل لها.</li>
+                <li>اجمع نواتج الضرب معاً.</li>
+            </ol>
+
+            <h3>مثال: تحويل 534 الثماني إلى عشري</h3>
+            <div class="math-box">
+                (534)<sub>8</sub> = (5 × 8<sup>2</sup>) + (3 × 8<sup>1</sup>) + (4 × 8<sup>0</sup>)<br>
+                = (5 × 64) + (3 × 8) + (4 × 1)<br>
+                = 320 + 24 + 4<br>
+                = (348)<sub>10</sub>
+            </div>
+            
+            <h3>مثال: تحويل 15C السداسي عشر إلى عشري</h3>
+            <div class="math-box">
+                (15C)<sub>16</sub> = (1 × 16<sup>2</sup>) + (5 × 16<sup>1</sup>) + (12 × 16<sup>0</sup>)<br>
+                = (1 × 256) + (5 × 16) + (12 × 1)<br>
+                = (348)<sub>10</sub>
+            </div>
+        </div>
+
+        <!-- 5. Binary to Octal/Hex -->
+        <div class="card">
+            <h2><i class="fas fa-layer-group"></i> تحويل النظام الثنائي إلى ثماني وسداسي عشر</h2>
+            
+            <h3>1. من ثنائي إلى ثماني (Binary to Octal):</h3>
+            <p>قم بتقسيم الرقم الثنائي إلى مجموعات، كل مجموعة تتكون من <strong>3 أرقام</strong> (من اليمين لليسار)، ثم حول كل مجموعة إلى ما يقابلها بالنظام العشري.</p>
+            <div class="math-box">
+                (101011100)<sub>2</sub> -> Grouping: [101] [011] [100]<br>
+                [101] = 5 | [011] = 3 | [100] = 4<br>
+                Result: (534)<sub>8</sub>
+            </div>
+
+            <h3>2. من ثنائي إلى سداسي عشر (Binary to Hexadecimal):</h3>
+            <p>قم بتقسيم الرقم الثنائي إلى مجموعات، كل مجموعة تتكون من <strong>4 أرقام</strong>، ثم حول كل مجموعة إلى ما يقابلها بالنظام العشري (وتحويل الأرقام من 10 لـ 15 إلى حروف).</p>
+            <div class="math-box">
+                (101011100)<sub>2</sub> -> Add zero to left: [0001] [0101] [1100]<br>
+                [0001] = 1 | [0101] = 5 | [1100] = 12 (C)<br>
+                Result: (15C)<sub>16</sub>
+            </div>
+        </div>
+
+        <!-- 6. Summary Table -->
+        <div class="card">
+            <h2><i class="fas fa-table"></i> الخلاصة (Conclusion)</h2>
+            <p>جدول يوضح الأنظمة، الأسس، والأرقام المستخدمة:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Number System</th>
+                        <th>Base</th>
+                        <th>Used Digits</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Binary (ثنائي)</strong></td>
+                        <td>2</td>
+                        <td>0, 1</td>
+                        <td>(11110000)<sub>2</sub></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Octal (ثماني)</strong></td>
+                        <td>8</td>
+                        <td>0, 1, 2, 3, 4, 5, 6, 7</td>
+                        <td>(1500)<sub>8</sub></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Decimal (عشري)</strong></td>
+                        <td>10</td>
+                        <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</td>
+                        <td>(1240)<sub>10</sub></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hexadecimal (سداسي عشر)</strong></td>
+                        <td>16</td>
+                        <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F</td>
+                        <td>(1E0)<sub>16</sub></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>تم إعداد هذا التوثيق بواسطة الباشمهندس عبدالله 🚀</p>
+        <p>مستقبلك في التكنولوجيا بيبدأ هنا.</p>
+    </footer>
+
+</body>
+</html>
